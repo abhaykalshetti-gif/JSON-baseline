@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Baseline Course + Operations</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f7f9fc;
+      color: #333;
+    }
+    h2 {
+      color: #2c3e50;
+      margin-top: 30px;
+    }
+    pre {
+      background: #ecf0f1;
+      padding: 10px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    .output {
+      background: #dff9fb;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      font-family: monospace;
+    }
+    button {
+      background: #3498db;
+      border: none;
+      padding: 8px 12px;
+      margin: 5px 0;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    input {
+      padding: 6px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f9fbfd; }
+    h2 { color: #2c3e50; margin-top: 30px; }
+    .output {
+      background: #dff9fb;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      font-family: monospace;
+      white-space: pre-line;
+    }
+    button {
+      background: #3498db; border: none; padding: 8px 12px;
+      margin: 5px 0; border-radius: 5px; color: white; cursor: pointer;
+    }
+    button:hover { background: #2980b9; }
+  </style>
+</head>
+<body>
+  <h1>JSON Baseline Course</h1>
+
+  
+  <h2>1. JSON Intro</h2>
+  <pre>{ "name": "Abhay", "age": 22, "city": "Pune" }</pre>
+
+  
+  <h2>2. JSON Syntax</h2>
+  <pre>{ "key": "value" }</pre>
+
+  
+  <h2>3. JSON Data Types</h2>
+  <pre>
+{
+  "string": "Hello",
+  "number": 123,
+  "boolean": true,
+  "nullValue": null,
+  "array": [1, 2, 3],
+  "object": { "a": 1, "b": 2 }
+}
+  </pre>
+
+  
+  <h2>4. JSON Parse</h2>
+  <button onclick="parseJSON()">Run Parse Example</button>
+  <div id="parseOutput" class="output"></div>
+
+  
+  <h2>5. JSON Stringify</h2>
+  <button onclick="stringifyJSON()">Run Stringify Example</button>
+  <div id="stringifyOutput" class="output"></div>
+
+  
+  <h2>6. JSON Objects</h2>
+  <button onclick="showJSONObject()">Show Object Example</button>
+  <div id="objectOutput" class="output"></div>
+
+  
+  <h2>7. JSON Arrays</h2>
+  <button onclick="showJSONArray()">Show Array Example</button>
+  <div id="arrayOutput" class="output"></div>
+
+  
+  <h2>8. JSON Operations (Add & Fetch)</h2>
+  <p>Here we maintain a JSON array of students. You can add new students and fetch them.</p>
+
+  <input type="text" id="studentName" placeholder="Enter Name">
+  <input type="number" id="studentMarks" placeholder="Enter Marks">
+  <button onclick="addStudent()">Add Student</button>
+  <button onclick="fetchStudents()">Fetch All Students</button>
+
+  <div id="studentOutput" class="output"></div>
+
+  <h1>JSON Mapping Examples</h1>
+
+  
+  <h2>1. Mapping a JSON Array</h2>
+  <p>We map through a JSON array of students and display their names.</p>
+  <button onclick="mapJSONArray()">Run Mapping</button>
+  <div id="arrayMapOutput" class="output"></div>
+
+  
+  <h2>2. Mapping a JSON Object</h2>
+  <p>We loop through key-value pairs of a JSON object using <code>Object.keys</code> or <code>for...in</code>.</p>
+  <button onclick="mapJSONObject()">Run Mapping</button>
+  <div id="objectMapOutput" class="output"></div>
+
+    <h2>3. Mapping Nested JSON</h2>
+  <p>We map through a JSON object containing nested arrays.</p>
+  <button onclick="mapNestedJSON()">Run Mapping</button>
+  <div id="nestedMapOutput" class="output"></div>
+
+  <script>
+      function parseJSON() {
+      let jsonString = '{"name": "Abhay", "age": 22, "city": "Pune"}';
+      let obj = JSON.parse(jsonString); 
+      document.getElementById("parseOutput").innerText =
+        "Name: " + obj.name + ", Age: " + obj.age + ", City: " + obj.city;
+    }
+
+  
+    function stringifyJSON() {
+      let obj = { course: "JSON", level: "Beginner", active: true };
+      let jsonString = JSON.stringify(obj); 
+      document.getElementById("stringifyOutput").innerText = jsonString;
+    }
+
+  
+    function showJSONObject() {
+      let person = { name: "Rahul", age: 25, city: "Mumbai" };
+      document.getElementById("objectOutput").innerText =
+        "Person Name: " + person.name + ", City: " + person.city;
+    }
+
+  
+    function showJSONArray() {
+      let students = [
+        { name: "Abhay", marks: 90 },
+        { name: "Sagar", marks: 85 },
+        { name: "Karan", marks: 88 }
+      ];
+      let result = students.map(s => s.name + " (" + s.marks + ")").join(", ");
+      document.getElementById("arrayOutput").innerText = result;
+    }
+
+      let studentList = [
+      { name: "Abhay", marks: 90 },
+      { name: "Sagar", marks: 85 }
+    ];
+
+    function addStudent() {
+      let name = document.getElementById("studentName").value.trim();
+      let marks = parseInt(document.getElementById("studentMarks").value);
+
+      if (!name || isNaN(marks)) {
+        alert("Please enter valid name and marks!");
+        return;
+      }
+
+  
+      studentList.push({ name: name, marks: marks });
+
+      document.getElementById("studentName").value = "";
+      document.getElementById("studentMarks").value = "";
+      fetchStudents(); 
+    }
+
+    function fetchStudents() {
+      let result = studentList.map(
+        (s, i) => (i+1) + ". " + s.name + " - " + s.marks + " marks"
+      ).join("\n");
+      document.getElementById("studentOutput").innerText = result;
+    }
+
+     function mapJSONArray() {
+      let students = [
+        { name: "Abhay", marks: 90 },
+        { name: "Sagar", marks: 85 },
+        { name: "Karan", marks: 88 }
+      ];
+      let result = students.map((s, index) => (index+1) + ". " + s.name + " - " + s.marks + " marks");
+      document.getElementById("arrayMapOutput").innerText = result.join("\n");
+    }
+
+    function mapJSONObject() {
+      let person = {
+        name: "Rahul",
+        age: 25,
+        city: "Mumbai",
+        profession: "Developer"
+      };
+
+      let result = "";
+      for (let key in person) {
+        result += key + ": " + person[key] + "\n";
+      }
+
+      document.getElementById("objectMapOutput").innerText = result;
+    }
+
+
+   function mapNestedJSON() {
+      let company = {
+        name: "TechCorp",
+        employees: [
+          { name: "Aman", role: "Frontend" },
+          { name: "Priya", role: "Backend" },
+          { name: "Neha", role: "Fullstack" }
+        ]
+      };
+
+      let result = "Company: " + company.name + "\nEmployees:\n";
+      result += company.employees.map(e => "- " + e.name + " (" + e.role + ")").join("\n");
+
+      document.getElementById("nestedMapOutput").innerText = result;
+    }
+  </script>
+</body>
+</html>
